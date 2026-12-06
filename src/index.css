@@ -1,0 +1,25 @@
+/*
+  Notas de design
+  - Cor: cada sabor define as variáveis --bg, --syrup, --deep, --pastel, --accent...
+    na raiz da página; tudo que muda de cor herda delas e faz a transição em 700 ms.
+    As seções alternam branco creme #FFF9FA e o pastel do sabor; texto no tom --deep.
+  - Tipo: Outfit (títulos e texto) e Pacifico só no logotipo.
+  - Camadas do hero: fundo z-0, "ICE CREAM" z-10, casquinha z-20, interface z-30.
+  - Movimento: casquinhas pousam com spring (stiffness 200, damping 15); seções
+    entram com ease-out exponencial; a faixa de qualidades e as ondas do rodapé
+    são os únicos movimentos contínuos fora do hero. prefers-reduced-motion
+    desliga deslocamentos e mantém só fades curtos.
+*/
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth bg-[#C57B96] motion-reduce:scroll-auto;
+  }
+
+  body {
+    @apply m-0 overflow-x-hidden antialiased;
+  }
+}
